@@ -1,0 +1,1092 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Rapport DiplomaChain</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/aaaakshat/cm-web-fonts@latest/fonts.css">
+<style>@page { size: A4; margin: 25mm 24mm 24mm 24mm;
+  @bottom-center { content: counter(page); font-family: "Computer Modern Serif", "Latin Modern Roman", serif; font-size: 11pt; } }
+@page cover { margin: 18mm 20mm 20mm 20mm; @bottom-center { content: none; } }
+:root { --violet:#714b67; --teal:#00a09d; --orange:#b35900; }
+html { font-family: "Computer Modern Serif", "Latin Modern Roman", "CMU Serif", serif; font-size: 11pt; color:#000; }
+body { margin:0; line-height:1.32; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+main, .toc { hyphens:auto; }
+code, .code { font-family: "Computer Modern Typewriter", "CMU Typewriter Text", Consolas, monospace; }
+code { font-size: 10.4pt; }
+
+/* couverture */
+.cover { page: cover; break-after: page; text-align:center; }
+.cover .logos { width: 92%; margin: 8mm auto 22mm; display:block; }
+.ctitle { font-weight:bold; font-size:20.74pt; margin-bottom:6mm; }
+.csub { font-size:14.4pt; line-height:1.25; margin-bottom:5mm; }
+.csub2 { font-size:14.4pt; margin-bottom:12mm; }
+.cimg { width:46mm; display:block; margin:0 auto 16mm; }
+.cinfo { margin:0 auto 14mm; border-collapse:collapse; text-align:left; font-size:12pt; }
+.cnames span { white-space:nowrap; font-size:11pt; }
+.cinfo th { font-weight:bold; padding:0 1.2em 0 0; vertical-align:top; }
+.cinfo td { padding:0; }
+.crp { font-weight:bold; font-size:14.4pt; margin-bottom:5mm; }
+.cnames { display:grid; grid-template-columns: repeat(3, auto); justify-content:center; column-gap:1.3em; row-gap:0; text-align:left; }
+
+/* titres */
+h1 { color:var(--violet); font-size:15.5pt; font-weight:bold; margin:1.5em 0 .75em; break-after:avoid; line-height:1.2; }
+h2 { color:var(--teal); font-size:13pt; font-weight:bold; margin:1.25em 0 .6em; break-after:avoid; line-height:1.2; }
+.hn { display:inline-block; min-width:1.6em; margin-right:.35em; }
+h2 .hn { min-width:2.2em; }
+main > h1:first-child { margin-top:0; }
+
+/* texte */
+p { margin:0 0 .35em; text-indent:1.5em; text-align:justify; }
+li p { text-indent:0; }
+ul, ol { margin:.2em 0 .5em; padding-left:1.6em; text-align:justify; }
+ul { list-style:none; }
+ul > li { position:relative; }
+ul > li::before { content:"—"; position:absolute; left:-1.6em; }
+li { margin:.1em 0; }
+sup { font-size:.7em; line-height:0; }
+.ok { color:#1e7b34; font-weight:bold; } .ko { color:#b03a2e; font-weight:bold; } .wa { color:var(--orange); font-weight:bold; }
+
+/* tableaux façon booktabs */
+figure { margin:1em 0 1.1em; break-inside:avoid; }
+figure.tab table { width:100%; border-collapse:collapse; font-size:9.9pt; line-height:1.2; border-top:1.1pt solid #000; border-bottom:1.1pt solid #000; }
+figure.tab th { text-align:left; font-weight:bold; padding:4pt 6pt 4pt; border-bottom:.6pt solid #000; vertical-align:bottom; }
+figure.tab td { padding:3pt 6pt; vertical-align:top; text-align:left; hyphens:auto; }
+figure.tab th:first-child, figure.tab td:first-child { padding-left:0; }
+figure.tab th:last-child, figure.tab td:last-child { padding-right:0; }
+figure.tab code { font-size:9pt; }
+figure.tab td:first-child code { white-space:nowrap; }
+figcaption { text-align:center; margin-top:.55em; font-size:11pt; line-height:1.25; padding:0 4%; }
+figure.tab figcaption .cl { font-variant:small-caps; }
+
+/* listings */
+figure.listing .code { background:#f8f8f8; border-top:.5pt solid #b4b4b4; border-bottom:.5pt solid #b4b4b4; padding:4pt 6pt 4pt 22pt; font-size:8.7pt; line-height:1.28; white-space:pre; overflow:hidden; }
+.ln { position:relative; }
+.ln .no { position:absolute; left:-20pt; width:12pt; text-align:right; font-size:6pt; color:#7f807f; top:2pt; font-family:"Computer Modern Serif", serif; }
+.kw { color:#006496; } .cm { color:#787878; font-style:italic; } .st { color:#a05000; }
+
+/* encadrés façon tcolorbox */
+.box { border:.8pt solid; border-radius:4pt; margin:1em 0 1.1em; break-inside:avoid; overflow:hidden; }
+.box .bh { color:#fff; font-weight:bold; font-size:10pt; padding:2pt 9pt 2.5pt; }
+.box > p { text-indent:0; margin:0; padding:4pt 9pt 6pt; }
+.box.idee { border-color:var(--violet); background:#fdf7f9; } .box.idee .bh { background:var(--violet); }
+.box.retenir { border-color:var(--teal); background:#f5f5f5; } .box.retenir .bh { background:var(--teal); }
+.box.attention { border-color:var(--orange); background:#fffef3; } .box.attention .bh { background:var(--orange); }
+
+/* figures */
+figure.diagram svg { width:100%; height:auto; display:block; font-family:"Computer Modern Serif", serif; }
+figure.shot img { display:block; margin:0 auto; width:64%; border:.5pt solid #bbb; }
+.shots3 { display:grid; grid-template-columns:repeat(3,1fr); gap:10pt; margin:1em 0; break-inside:avoid; }
+.shots3 figure { margin:0; } .shots3 img { width:100%; }
+.shots3 figcaption { font-size:10pt; padding:0; }
+
+/* tables des matières */
+.toc { break-after:page; }
+.toc h1 { margin-top:0; margin-bottom:.9em; font-size:17.28pt; }
+.toc h1.lof { break-before:avoid; margin-top:1.6em; }
+.toc a { color:inherit; text-decoration:none; display:flex; align-items:baseline; }
+.toc .r1 { font-weight:bold; margin-top:.42em; }
+.toc .r2 { padding-left:1.5em; margin-top:.12em; }
+.toc .r3 { margin-top:.15em; }
+.toc .n { flex:none; width:1.8em; }
+.toc .r2 .n { width:2.4em; }
+.toc .r3 .n { width:2em; }
+.toc .t { flex:none; max-width:84%; }
+.toc .d { flex:1; overflow:hidden; white-space:nowrap; margin:0 .5em; font-weight:normal; }
+.toc .r2 .d::after, .toc .r3 .d::after { content:". . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."; letter-spacing:.42em; }
+.toc .p { flex:none; min-width:1.4em; text-align:right; }
+
+ol.refs { padding-left:2em; } ol.refs li { text-align:left; margin:.15em 0; }
+</style></head><body>
+<section class="cover">
+<img class="logos" src="img/cover-logos.jpg" alt="ENSA Fès – Université Sidi Mohamed Ben Abdellah">
+<div class="ctitle">Rapport : DiplomaChain</div>
+<div class="csub">Plateforme d'émission et de vérification<br>de diplômes basée sur la blockchain</div>
+<div class="csub2">Module Blockchain — Projet de fin de module</div>
+<img class="cimg" src="img/cover-blockchain.png" alt="">
+<table class="cinfo">
+<tr><th>Module :</th><td>Blockchain</td></tr>
+<tr><th>Projet :</th><td>DiplomaChain — contrat DiplomaRegistry</td></tr>
+<tr><th>Année universitaire :</th><td>2026/2027</td></tr>
+<tr><th>Encadrant :</th><td>Prof Said HRAOUI</td></tr>
+</table>
+<div class="crp">Réalisé par :</div>
+<div class="cnames">
+<span>Naima LAHZIL (3IACN)</span><span>Imane GOUROU (GSCSN)</span><span>Fatima ELOUZZANI (3IACN)</span>
+<span>Sara HAMIDI (3IACN)</span><span>Ikram BOUKHABZA (3IACN)</span>
+</div>
+</section>
+
+<section class="toc"><h1 class="nonum">Table des matières</h1><a class="r r1" href="#s1"><span class="n">1</span><span class="t">Introduction</span><span class="d"></span><span class="p">4</span></a><a class="r r1" href="#s2"><span class="n">2</span><span class="t">Objectifs et périmètre</span><span class="d"></span><span class="p">4</span></a><a class="r r1" href="#s3"><span class="n">3</span><span class="t">Acteurs et cas d'utilisation</span><span class="d"></span><span class="p">5</span></a><a class="r r1" href="#s4"><span class="n">4</span><span class="t">Architecture générale</span><span class="d"></span><span class="p">6</span></a><a class="r r1" href="#s5"><span class="n">5</span><span class="t">Choix de conception : on-chain ou off-chain</span><span class="d"></span><span class="p">7</span></a><a class="r r2" href="#s5-1"><span class="n">5.1</span><span class="t">Ce qui est stocké on-chain</span><span class="d"></span><span class="p">7</span></a><a class="r r2" href="#s5-2"><span class="n">5.2</span><span class="t">Ce qui reste off-chain</span><span class="d"></span><span class="p">7</span></a><a class="r r2" href="#s5-3"><span class="n">5.3</span><span class="t">Pourquoi ne pas stocker un hash du nom on-chain ?</span><span class="d"></span><span class="p">7</span></a><a class="r r2" href="#s5-4"><span class="n">5.4</span><span class="t">Deux modes de vérification</span><span class="d"></span><span class="p">7</span></a><a class="r r1" href="#s6"><span class="n">6</span><span class="t">Le smart contract DiplomaRegistry</span><span class="d"></span><span class="p">8</span></a><a class="r r2" href="#s6-1"><span class="n">6.1</span><span class="t">Structure de données</span><span class="d"></span><span class="p">8</span></a><a class="r r2" href="#s6-2"><span class="n">6.2</span><span class="t">Fonctions</span><span class="d"></span><span class="p">9</span></a><a class="r r2" href="#s6-3"><span class="n">6.3</span><span class="t">Résultat de vérification</span><span class="d"></span><span class="p">9</span></a><a class="r r2" href="#s6-4"><span class="n">6.4</span><span class="t">Événements</span><span class="d"></span><span class="p">10</span></a><a class="r r2" href="#s6-5"><span class="n">6.5</span><span class="t">Erreurs personnalisées</span><span class="d"></span><span class="p">10</span></a><a class="r r1" href="#s7"><span class="n">7</span><span class="t">La dApp</span><span class="d"></span><span class="p">10</span></a><a class="r r2" href="#s7-1"><span class="n">7.1</span><span class="t">Connexion</span><span class="d"></span><span class="p">10</span></a><a class="r r2" href="#s7-2"><span class="n">7.2</span><span class="t">Espace institution (F6)</span><span class="d"></span><span class="p">10</span></a><a class="r r2" href="#s7-3"><span class="n">7.3</span><span class="t">Espace étudiant (F7)</span><span class="d"></span><span class="p">11</span></a><a class="r r2" href="#s7-4"><span class="n">7.4</span><span class="t">Vérification publique (F8)</span><span class="d"></span><span class="p">11</span></a><a class="r r2" href="#s7-5"><span class="n">7.5</span><span class="t">Historique (F9) et administration</span><span class="d"></span><span class="p">12</span></a><a class="r r1" href="#s8"><span class="n">8</span><span class="t">Le serveur de stockage off-chain</span><span class="d"></span><span class="p">12</span></a><a class="r r1" href="#s9"><span class="n">9</span><span class="t">Tests et couverture</span><span class="d"></span><span class="p">13</span></a><a class="r r2" href="#s9-1"><span class="n">9.1</span><span class="t">Stratégie</span><span class="d"></span><span class="p">13</span></a><a class="r r2" href="#s9-2"><span class="n">9.2</span><span class="t">Résultats</span><span class="d"></span><span class="p">14</span></a><a class="r r2" href="#s9-3"><span class="n">9.3</span><span class="t">Tests de bout en bout</span><span class="d"></span><span class="p">14</span></a><a class="r r1" href="#s10"><span class="n">10</span><span class="t">Analyse de sécurité</span><span class="d"></span><span class="p">14</span></a><a class="r r2" href="#s10-1"><span class="n">10.1</span><span class="t">Confidentialité et RGPD</span><span class="d"></span><span class="p">14</span></a><a class="r r2" href="#s10-2"><span class="n">10.2</span><span class="t">Intégrité : l'apport du SHA-256</span><span class="d"></span><span class="p">14</span></a><a class="r r2" href="#s10-3"><span class="n">10.3</span><span class="t">Contrôle d'accès</span><span class="d"></span><span class="p">15</span></a><a class="r r2" href="#s10-4"><span class="n">10.4</span><span class="t">Patterns de sécurité</span><span class="d"></span><span class="p">15</span></a><a class="r r2" href="#s10-5"><span class="n">10.5</span><span class="t">Clé d'une institution volée : procédure de rotation</span><span class="d"></span><span class="p">16</span></a><a class="r r2" href="#s10-6"><span class="n">10.6</span><span class="t">Révocation : sémantique et impact</span><span class="d"></span><span class="p">17</span></a><a class="r r1" href="#s11"><span class="n">11</span><span class="t">Optimisation du gas</span><span class="d"></span><span class="p">17</span></a><a class="r r1" href="#s12"><span class="n">12</span><span class="t">Déploiement et cycle de vie du contrat</span><span class="d"></span><span class="p">18</span></a><a class="r r1" href="#s13"><span class="n">13</span><span class="t">Répartition du travail</span><span class="d"></span><span class="p">18</span></a><a class="r r1" href="#s14"><span class="n">14</span><span class="t">Limites et perspectives</span><span class="d"></span><span class="p">19</span></a><a class="r r1" href="#s15"><span class="n">15</span><span class="t">Conclusion</span><span class="d"></span><span class="p">19</span></a><a class="r r1" href="#s16"><span class="n">16</span><span class="t">Références</span><span class="d"></span><span class="p">19</span></a></section>
+<section class="toc lists"><h1 class="nonum">Liste des tableaux</h1><a class="r r3" href="#t1"><span class="n">1</span><span class="t">Fonctionnalités exigées et réalisation.</span><span class="d"></span><span class="p">5</span></a><a class="r r3" href="#t2"><span class="n">2</span><span class="t">Acteurs du système et leurs capacités.</span><span class="d"></span><span class="p">5</span></a><a class="r r3" href="#t3"><span class="n">3</span><span class="t">Pile technique et justification des choix.</span><span class="d"></span><span class="p">6</span></a><a class="r r3" href="#t4"><span class="n">4</span><span class="t">Données stockées on-chain.</span><span class="d"></span><span class="p">7</span></a><a class="r r3" href="#t5"><span class="n">5</span><span class="t">Données conservées off-chain.</span><span class="d"></span><span class="p">7</span></a><a class="r r3" href="#t6"><span class="n">6</span><span class="t">Fonctions du contrat et contrôle d'accès associé.</span><span class="d"></span><span class="p">9</span></a><a class="r r3" href="#t7"><span class="n">7</span><span class="t">Résultats de vérification selon la situation.</span><span class="d"></span><span class="p">9</span></a><a class="r r3" href="#t8"><span class="n">8</span><span class="t">Routes du serveur off-chain.</span><span class="d"></span><span class="p">13</span></a><a class="r r3" href="#t9"><span class="n">9</span><span class="t">Les 44 tests unitaires, regroupés par fonctionnalité.</span><span class="d"></span><span class="p">13</span></a><a class="r r3" href="#t10"><span class="n">10</span><span class="t">Contrôle d'accès par fonction.</span><span class="d"></span><span class="p">15</span></a><a class="r r3" href="#t11"><span class="n">11</span><span class="t">Validation des entrées.</span><span class="d"></span><span class="p">16</span></a><a class="r r3" href="#t12"><span class="n">12</span><span class="t">Motifs de révocation et impact.</span><span class="d"></span><span class="p">17</span></a><a class="r r3" href="#t13"><span class="n">13</span><span class="t">Consommation de gas mesurée.</span><span class="d"></span><span class="p">17</span></a><a class="r r3" href="#t14"><span class="n">14</span><span class="t">Répartition du travail entre les membres du groupe.</span><span class="d"></span><span class="p">18</span></a><a class="r r3" href="#t15"><span class="n">15</span><span class="t">Limites actuelles et perspectives d'évolution.</span><span class="d"></span><span class="p">19</span></a><h1 class="nonum lof">Liste des figures</h1><a class="r r3" href="#f1"><span class="n">1</span><span class="t">Architecture hybride on-chain / off-chain de DiplomaChain.</span><span class="d"></span><span class="p">6</span></a><a class="r r3" href="#f2"><span class="n">2</span><span class="t">Espace institution : formulaire d'émission et diplômes émis.</span><span class="d"></span><span class="p">11</span></a><a class="r r3" href="#f3"><span class="n">3</span><span class="t">Espace étudiant : diplôme et QR code de vérification.</span><span class="d"></span><span class="p">11</span></a><a class="r r3" href="#f4"><span class="n">4</span><span class="t">Diplôme authentique : valide.</span><span class="d"></span><span class="p">12</span></a><a class="r r3" href="#f5"><span class="n">5</span><span class="t">Mention modifiée : invalide.</span><span class="d"></span><span class="p">12</span></a><a class="r r3" href="#f6"><span class="n">6</span><span class="t">Diplôme révoqué : motif et date.</span><span class="d"></span><span class="p">12</span></a><a class="r r3" href="#f7"><span class="n">7</span><span class="t">Historique reconstitué à partir des événements on-chain.</span><span class="d"></span><span class="p">12</span></a></section>
+<main><h1 id="s1"><span class="hn">1</span>Introduction</h1>
+<p>Ce rapport présente <strong>DiplomaChain</strong>, la plateforme d'émission et de vérification de diplômes
+réalisée dans le cadre du projet de fin de module « Technologie Blockchain ».</p>
+<p>La falsification de diplômes est un phénomène répandu : faux diplômes achetés en ligne,
+diplômes authentiques dont la mention ou l'intitulé a été retouché, attestations inventées.
+Elle pénalise trois catégories d'acteurs :</p>
+<ul>
+<li><strong>les institutions</strong>, dont la réputation est atteinte ;</li>
+<li><strong>les employeurs et administrations</strong>, qui recrutent sur la base d'informations fausses ;</li>
+<li><strong>les diplômés honnêtes</strong>, dont le titre perd de sa valeur.</li>
+</ul>
+<p>Aujourd'hui, la vérification d'un diplôme est <strong>lente</strong> (courrier ou e-mail au service de
+scolarité, plusieurs jours voire semaines), <strong>manuelle</strong> et <strong>dépendante de l'institution
+émettrice</strong> : si celle-ci ferme, change de système d'information ou ne répond pas, la
+vérification devient impossible.</p>
+<p>La blockchain apporte une réponse naturelle à ce problème, car elle fournit un registre :</p>
+<ul>
+<li><strong>immuable</strong> : une fois écrite, une inscription ne peut être ni modifiée ni supprimée ;</li>
+<li><strong>horodaté</strong> : chaque inscription est datée par le bloc qui la contient ;</li>
+<li><strong>vérifiable publiquement</strong> : n'importe qui peut lire le registre, gratuitement ;</li>
+<li><strong>décentralisé</strong> : il ne dépend pas de la disponibilité du serveur de l'institution.</li>
+</ul>
+<p>L'enjeu est d'exploiter ces propriétés <strong>sans exposer de données personnelles</strong>, puisqu'une
+blockchain publique est lisible par tous et ne permet pas l'effacement.</p>
+<div class="box idee">
+<div class="bh">Idée directrice</div>
+<p>La preuve est sur la blockchain, les données personnelles restent hors chaîne.</p>
+</div>
+<p>Le rapport suit l'ordre du projet : objectifs, architecture, choix on-chain / off-chain,
+smart contract, dApp, tests, analyse de sécurité, optimisation du gas, puis limites et
+perspectives.</p>
+<h1 id="s2"><span class="hn">2</span>Objectifs et périmètre</h1>
+<p>Le projet réalise l'ensemble des fonctionnalités obligatoires du cahier des charges.</p>
+<figure class="tab" id="t1"><table>
+<thead>
+<tr>
+<th>Réf.</th>
+<th>Fonctionnalité exigée</th>
+<th>Réalisation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1</td>
+<td><code>issueDiploma(student, hash, uri)</code></td>
+<td>Fait, plus émission par lot <code>issueDiplomaBatch</code></td>
+</tr>
+<tr>
+<td>F2</td>
+<td><code>revokeDiploma(id, reason)</code> avec motif</td>
+<td>Fait : erreur, fraude, plagiat, autre</td>
+</tr>
+<tr>
+<td>F3</td>
+<td><code>verify(id, hash)</code></td>
+<td>Fait, plus <code>verifyByHash(hash)</code> (PDF seul)</td>
+</tr>
+<tr>
+<td>F4</td>
+<td>Contrôle d'accès, limitation par lot</td>
+<td>Fait : <code>AccessControl</code> d'OpenZeppelin, lots ≤ 50</td>
+</tr>
+<tr>
+<td>F5</td>
+<td>Événements <code>Issued</code>, <code>Revoked</code></td>
+<td>Fait, plus <code>IssuerCompromised</code></td>
+</tr>
+<tr>
+<td>F6</td>
+<td>Espace institution (PDF → SHA-256 → transaction)</td>
+<td>Fait</td>
+</tr>
+<tr>
+<td>F7</td>
+<td>Espace étudiant et QR code</td>
+<td>Fait</td>
+</tr>
+<tr>
+<td>F8</td>
+<td>Vérificateur public : valide / invalide / révoqué</td>
+<td>Fait, sans wallet</td>
+</tr>
+<tr>
+<td>F9</td>
+<td>Historique consultable (événements)</td>
+<td>Fait</td>
+</tr>
+</tbody>
+</table><figcaption data-kind="Table"><span class="cl">Table 1</span> – Fonctionnalités exigées et réalisation.</figcaption></figure>
+
+<p>Fonctionnalités supplémentaires, au-delà du minimum :</p>
+<ul>
+<li><strong>procédure de clé compromise</strong> (<code>reportCompromisedIssuer</code>) qui invalide les diplômes émis
+  après la date de compromission tout en préservant les diplômes antérieurs ;</li>
+<li><strong>arrêt d'urgence</strong> (<code>pause</code> / <code>unpause</code>, <code>Pausable</code> d'OpenZeppelin) ;</li>
+<li><strong>anti-doublon</strong> : un même PDF ne peut être enregistré deux fois ;</li>
+<li><strong>mode démo</strong> de la dApp utilisant les comptes du nœud Hardhat, pour une démonstration
+  reproductible sans MetaMask ;</li>
+<li><strong>droit à l'effacement</strong> off-chain (route <code>DELETE</code> du serveur).</li>
+</ul>
+<h1 id="s3"><span class="hn">3</span>Acteurs et cas d'utilisation</h1>
+<p>Le système distingue quatre acteurs, dont les droits sont fixés par le smart contract.</p>
+<figure class="tab" id="t2"><table>
+<thead>
+<tr>
+<th>Acteur</th>
+<th>Identification</th>
+<th>Capacités</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Administrateur</strong></td>
+<td>Adresse détenant <code>DEFAULT_ADMIN_ROLE</code></td>
+<td>Ajouter ou retirer des institutions, déclarer une clé compromise, mettre en pause, révoquer en dernier recours</td>
+</tr>
+<tr>
+<td><strong>Institution</strong></td>
+<td>Adresse détenant <code>ISSUER_ROLE</code></td>
+<td>Émettre des diplômes (seuls ou par lot), révoquer <strong>ses</strong> diplômes</td>
+</tr>
+<tr>
+<td><strong>Étudiant</strong></td>
+<td>Adresse Ethereum (pseudonyme)</td>
+<td>Consulter ses diplômes, obtenir un lien et un QR code de vérification</td>
+</tr>
+<tr>
+<td><strong>Vérificateur</strong></td>
+<td>Aucune (anonyme)</td>
+<td>Vérifier un diplôme à partir du PDF ou du QR code, sans compte, sans wallet, sans frais</td>
+</tr>
+</tbody>
+</table><figcaption data-kind="Table"><span class="cl">Table 2</span> – Acteurs du système et leurs capacités.</figcaption></figure>
+
+<p>Le scénario nominal se déroule ainsi :</p>
+<ol>
+<li>l'école sélectionne le PDF du diplôme ; le navigateur calcule son empreinte SHA-256 ;</li>
+<li>le PDF et les informations personnelles sont envoyés au serveur off-chain, qui renvoie une
+   URI de métadonnées ;</li>
+<li>l'école signe la transaction <code>issueDiploma(adresseÉtudiant, empreinte, uri)</code> ;</li>
+<li>l'étudiant retrouve son diplôme dans son espace et partage son QR code ou son lien ;</li>
+<li>un employeur dépose le PDF reçu sur la page publique : son empreinte est recalculée
+   localement et comparée au registre. Le résultat est <span class="ok">valide</span>,
+   <span class="ko">invalide</span> (document modifié ou inconnu) ou
+   <span class="wa">révoqué</span>.</li>
+</ol>
+<h1 id="s4"><span class="hn">4</span>Architecture générale</h1>
+<p>L'architecture est <strong>hybride</strong> : la blockchain ne contient que la preuve, les documents
+restent sur le serveur de l'institution.</p>
+<figure class="diagram" id="f1">
+<svg font-size="19" viewbox="0 0 900 380" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ar" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#444"></path></marker></defs>
+<g stroke-width="1.6">
+<rect fill="#f5f5f5" height="80" rx="6" stroke="#777" width="210" x="10" y="30"></rect>
+<rect fill="#f5f5f5" height="80" rx="6" stroke="#777" width="210" x="345" y="30"></rect>
+<rect fill="#e6f6f5" height="80" rx="6" stroke="#00a09d" width="210" x="680" y="30"></rect>
+<rect fill="#fdf7f9" height="100" rx="6" stroke="#714b67" width="300" x="10" y="250"></rect>
+<rect fill="#f5f5f5" height="100" rx="6" stroke="#777" width="380" x="510" y="250"></rect>
+</g>
+<g fill="#111" text-anchor="middle">
+<text font-weight="bold" x="115" y="66">PDF du diplôme</text><text font-size="16" x="115" y="92">choisi par l'école</text>
+<text font-weight="bold" x="450" y="66">Empreinte SHA-256</text><text font-size="16" x="450" y="92">bytes32</text>
+<text font-weight="bold" x="785" y="62">Smart contract</text><text font-weight="bold" x="785" y="86">DiplomaRegistry</text><text font-size="14" x="785" y="104">hash · émetteur · date · statut</text>
+<text font-weight="bold" x="160" y="284">Serveur off-chain (Express)</text><text font-size="16" x="160" y="310">PDF + nom, intitulé, mention</text><text font-size="16" x="160" y="332">effaçable (RGPD)</text>
+<text font-weight="bold" x="700" y="284">dApp React + ethers.js</text><text font-size="16" x="700" y="310">Institution · Étudiant · Vérification</text><text font-size="16" x="700" y="332">Historique · Administration</text>
+</g>
+<g fill="none" marker-end="url(#ar)" stroke="#444" stroke-width="1.6">
+<line x1="222" x2="341" y1="70" y2="70"></line>
+<line x1="557" x2="676" y1="70" y2="70"></line>
+<line x1="115" x2="115" y1="112" y2="246"></line>
+<line marker-start="url(#ar)" x1="785" x2="785" y1="246" y2="114"></line>
+<line marker-start="url(#ar)" x1="506" x2="314" y1="300" y2="300"></line>
+</g>
+<g fill="#333" font-size="15" font-style="italic">
+<text text-anchor="middle" x="282" y="58">hachage local</text>
+<text text-anchor="middle" x="617" y="58">transaction signée</text>
+<text x="125" y="185">stockage off-chain</text>
+<text text-anchor="end" x="775" y="185">lecture / écriture</text>
+<text text-anchor="middle" x="410" y="290">métadonnées</text>
+</g>
+<g font-size="15" font-weight="bold">
+<text fill="#00a09d" x="680" y="20">ON-CHAIN</text><text fill="#714b67" x="10" y="372">OFF-CHAIN</text>
+</g>
+</svg>
+<figcaption><span class="cl">Figure 1</span> – Architecture hybride on-chain / off-chain de DiplomaChain.</figcaption>
+</figure>
+<figure class="tab" id="t3"><table>
+<thead>
+<tr>
+<th>Couche</th>
+<th>Technologie</th>
+<th>Justification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Smart contract</td>
+<td>Solidity 0.8.24</td>
+<td>Contrôle des débordements intégré, erreurs personnalisées</td>
+</tr>
+<tr>
+<td>Bibliothèque</td>
+<td>OpenZeppelin Contracts 5</td>
+<td><code>AccessControl</code> et <code>Pausable</code> audités et standards</td>
+</tr>
+<tr>
+<td>Framework</td>
+<td>Hardhat 2 + Toolbox</td>
+<td>Tests Mocha/Chai, couverture, gas reporter, déploiement</td>
+</tr>
+<tr>
+<td>Frontend</td>
+<td>React 19 + Vite</td>
+<td>Développement rapide, rechargement à chaud</td>
+</tr>
+<tr>
+<td>Accès blockchain</td>
+<td>ethers.js v6</td>
+<td><code>BrowserProvider</code> (MetaMask), <code>JsonRpcProvider</code> (lecture)</td>
+</tr>
+<tr>
+<td>QR code</td>
+<td><code>qrcode.react</code></td>
+<td>Génération SVG côté client</td>
+</tr>
+<tr>
+<td>Hachage</td>
+<td>Web Crypto API</td>
+<td>SHA-256 natif : le fichier ne quitte pas le poste</td>
+</tr>
+<tr>
+<td>Stockage off-chain</td>
+<td>Node.js, Express, Multer</td>
+<td>Minimum exigé, remplaçable par IPFS</td>
+</tr>
+<tr>
+<td>Réseau</td>
+<td>Hardhat local (31337) / Sepolia</td>
+<td>Démo reproductible / testnet public</td>
+</tr>
+</tbody>
+</table><figcaption data-kind="Table"><span class="cl">Table 3</span> – Pile technique et justification des choix.</figcaption></figure>
+
+<h1 id="s5"><span class="hn">5</span>Choix de conception : on-chain ou off-chain</h1>
+<p>C'est le choix central du projet. Le principe imposé est simple : <strong>aucune donnée personnelle
+en clair on-chain</strong>.</p>
+<h2 id="s5-1"><span class="hn">5.1</span>Ce qui est stocké on-chain</h2>
+<figure class="tab" id="t4"><table>
+<thead>
+<tr>
+<th>Donnée</th>
+<th>Type</th>
+<th>Pourquoi on-chain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Empreinte SHA-256 du PDF</td>
+<td><code>bytes32</code></td>
+<td><strong>Preuve d'intégrité</strong>, immuable et publique</td>
+</tr>
+<tr>
+<td>Adresse de l'institution</td>
+<td><code>address</code></td>
+<td>Prouve <strong>qui</strong> a émis ; c'est <code>msg.sender</code>, infalsifiable</td>
+</tr>
+<tr>
+<td>Adresse de l'étudiant</td>
+<td><code>address</code></td>
+<td>Permet de lister ses diplômes ; c'est un <strong>pseudonyme</strong></td>
+</tr>
+<tr>
+<td>Date d'émission</td>
+<td><code>uint64</code></td>
+<td><strong>Horodatage</strong> fourni par le bloc</td>
+</tr>
+<tr>
+<td>Statut, motif, date de révocation</td>
+<td><code>enum</code>, <code>uint64</code></td>
+<td>La révocation doit être aussi publique que l'émission</td>
+</tr>
+<tr>
+<td>URI des métadonnées</td>
+<td><code>string</code> (<strong>événement</strong> seul)</td>
+<td>Lien vers l'off-chain, non stocké pour économiser du gas</td>
+</tr>
+</tbody>
+</table><figcaption data-kind="Table"><span class="cl">Table 4</span> – Données stockées on-chain.</figcaption></figure>
+
+<h2 id="s5-2"><span class="hn">5.2</span>Ce qui reste off-chain</h2>
+<figure class="tab" id="t5"><table>
+<thead>
+<tr>
+<th>Donnée</th>
+<th>Emplacement</th>
+<th>Pourquoi off-chain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Le PDF lui-même</td>
+<td><code>storage/&lt;hash&gt;.pdf</code></td>
+<td>Volumineux (≈ 20 000 gas par 32 octets on-chain) et personnel</td>
+</tr>
+<tr>
+<td>Nom, prénom, intitulé, année, mention</td>
+<td><code>storage/&lt;hash&gt;.json</code></td>
+<td>Données personnelles : doivent pouvoir être <strong>effacées</strong></td>
+</tr>
+</tbody>
+</table><figcaption data-kind="Table"><span class="cl">Table 5</span> – Données conservées off-chain.</figcaption></figure>
+
+<h2 id="s5-3"><span class="hn">5.3</span>Pourquoi ne pas stocker un hash du nom on-chain ?</h2>
+<p>Le cahier des charges autorise des données « hachées ou off-chain ». Nous avons choisi
+<strong>off-chain</strong>, car le hash d'une donnée à faible entropie (un nom, une année, une mention) est
+vulnérable à une <strong>attaque par dictionnaire</strong> : il suffit de hacher tous les noms d'une
+promotion pour retrouver la correspondance. Le hash du PDF complet porte au contraire sur un
+document de plusieurs kilo-octets incluant un numéro de série : il est impossible à deviner.</p>
+<div class="box retenir">
+<div class="bh">À retenir</div>
+<p>On ne met on-chain que ce qui doit être public et immuable. Tout ce qui identifie une
+personne reste hors chaîne, où il peut être effacé.</p>
+</div>
+<h2 id="s5-4"><span class="hn">5.4</span>Deux modes de vérification</h2>
+<ul>
+<li><strong>Par le PDF</strong> (<code>verifyByHash</code>) : le vérificateur dépose le document reçu. C'est le mode le
+  plus fort, car il prouve que <strong>ce fichier précis</strong> est authentique.</li>
+<li><strong>Par le QR code</strong> (<code>verify(id, hash)</code>) : le lien encode l'identifiant et l'empreinte ; il
+  prouve que le diplôme n° <em>id</em> existe et est valide. Pour s'assurer que le PDF reçu est bien
+  celui-ci, la page invite à le déposer.</li>
+</ul>
+<h1 id="s6"><span class="hn">6</span>Le smart contract DiplomaRegistry</h1>
+<h2 id="s6-1"><span class="hn">6.1</span>Structure de données</h2>
+<figure class="listing" id="l1"><div class="code"><div class="ln"><span class="no">1</span><span class="kw">enum</span> Status { None, Valid, Revoked }</div><div class="ln"><span class="no">2</span><span class="kw">enum</span> RevocationReason { None, Error, Fraud, Plagiarism, Other }</div><div class="ln"><span class="no">3</span>&#8203;</div><div class="ln"><span class="no">4</span><span class="kw">struct</span> Diploma {</div><div class="ln"><span class="no">5</span>    <span class="kw">bytes32</span> diplomaHash;      <span class="cm">// slot 0</span></div><div class="ln"><span class="no">6</span>    <span class="kw">address</span> issuer;           <span class="cm">// slot 1 (20 o)</span></div><div class="ln"><span class="no">7</span>    <span class="kw">uint64</span>  issuedAt;         <span class="cm">//        (8 o)</span></div><div class="ln"><span class="no">8</span>    Status  status;           <span class="cm">//        (1 o)</span></div><div class="ln"><span class="no">9</span>    RevocationReason reason;  <span class="cm">//        (1 o)</span></div><div class="ln"><span class="no">10</span>    <span class="kw">address</span> student;          <span class="cm">// slot 2 (20 o)</span></div><div class="ln"><span class="no">11</span>    <span class="kw">uint64</span>  revokedAt;        <span class="cm">//        (8 o)</span></div><div class="ln"><span class="no">12</span>}</div><div class="ln"><span class="no">13</span>&#8203;</div><div class="ln"><span class="no">14</span><span class="kw">mapping</span>(<span class="kw">uint256</span> =&gt; Diploma) <span class="kw">private</span> _diplomas;           <span class="cm">// id -&gt; diplôme</span></div><div class="ln"><span class="no">15</span><span class="kw">mapping</span>(<span class="kw">bytes32</span> =&gt; <span class="kw">uint256</span>) <span class="kw">public</span> diplomaIdByHash;      <span class="cm">// hash -&gt; id</span></div><div class="ln"><span class="no">16</span><span class="kw">mapping</span>(<span class="kw">address</span> =&gt; <span class="kw">uint256</span>[]) <span class="kw">private</span> _studentDiplomas;  <span class="cm">// étudiant -&gt; ids</span></div><div class="ln"><span class="no">17</span><span class="kw">mapping</span>(<span class="kw">address</span> =&gt; <span class="kw">uint64</span>) <span class="kw">public</span> compromisedSince;      <span class="cm">// clé -&gt; date</span></div></div><figcaption data-kind="Listing"><span class="cl">Listing 1</span> – Structure de données du contrat DiplomaRegistry.</figcaption></figure>
+<p>L'ordre des champs a été choisi pour que la structure tienne en <strong>3 emplacements de stockage</strong>
+(<em>storage slots</em>) au lieu de 7 sans empaquetage. Les identifiants commencent à <strong>1</strong> : la valeur
+0 signifie « inexistant », ce qui permet d'utiliser directement <code>diplomaIdByHash[hash] != 0</code>
+comme test d'existence et d'anti-doublon.</p>
+<h2 id="s6-2"><span class="hn">6.2</span>Fonctions</h2>
+<figure class="tab" id="t6"><table>
+<thead>
+<tr>
+<th>Fonction</th>
+<th>Accès</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>constructor(admin)</code></td>
+<td>—</td>
+<td>Attribue <code>DEFAULT_ADMIN_ROLE</code> ; refuse l'adresse zéro</td>
+</tr>
+<tr>
+<td><code>addIssuer</code> / <code>removeIssuer</code></td>
+<td>Admin</td>
+<td>Gestion des institutions</td>
+</tr>
+<tr>
+<td><code>reportCompromisedIssuer(a, since)</code></td>
+<td>Admin</td>
+<td>Retire le rôle et invalide les émissions depuis <code>since</code></td>
+</tr>
+<tr>
+<td><code>pause()</code> / <code>unpause()</code></td>
+<td>Admin</td>
+<td>Arrêt d'urgence des écritures</td>
+</tr>
+<tr>
+<td><code>issueDiploma(student, hash, uri)</code></td>
+<td>Institution, hors pause</td>
+<td>F1</td>
+</tr>
+<tr>
+<td><code>issueDiplomaBatch(...)</code></td>
+<td>Institution, hors pause</td>
+<td>Émission atomique d'un lot (≤ 50)</td>
+</tr>
+<tr>
+<td><code>revokeDiploma(id, reason)</code></td>
+<td>Émetteur ou admin, hors pause</td>
+<td>F2</td>
+</tr>
+<tr>
+<td><code>verify(id, hash)</code></td>
+<td>Public (<code>view</code>)</td>
+<td>F3</td>
+</tr>
+<tr>
+<td><code>verifyByHash(hash)</code></td>
+<td>Public (<code>view</code>)</td>
+<td>Vérification à partir du PDF seul</td>
+</tr>
+<tr>
+<td><code>getDiploma</code>, <code>getStudentDiplomas</code>, <code>isIssuer</code></td>
+<td>Public (<code>view</code>)</td>
+<td>Lectures</td>
+</tr>
+</tbody>
+</table><figcaption data-kind="Table"><span class="cl">Table 6</span> – Fonctions du contrat et contrôle d'accès associé.</figcaption></figure>
+
+<h2 id="s6-3"><span class="hn">6.3</span>Résultat de vérification</h2>
+<p><code>verify</code> renvoie une structure complète plutôt qu'un simple booléen. La dApp peut ainsi
+distinguer précisément les cas.</p>
+<figure class="listing" id="l2"><div class="code"><div class="ln"><span class="no">1</span><span class="kw">struct</span> VerificationResult {</div><div class="ln"><span class="no">2</span>    <span class="kw">bool</span> valid;        <span class="cm">// existe, hash identique, non révoqué, émetteur sain</span></div><div class="ln"><span class="no">3</span>    <span class="kw">bool</span> hashMatches;</div><div class="ln"><span class="no">4</span>    Status status;</div><div class="ln"><span class="no">5</span>    <span class="kw">address</span> issuer;</div><div class="ln"><span class="no">6</span>    <span class="kw">address</span> student;</div><div class="ln"><span class="no">7</span>    <span class="kw">uint64</span> issuedAt;</div><div class="ln"><span class="no">8</span>    <span class="kw">uint64</span> revokedAt;</div><div class="ln"><span class="no">9</span>    RevocationReason reason;</div><div class="ln"><span class="no">10</span>    <span class="kw">bool</span> issuerCompromised;</div><div class="ln"><span class="no">11</span>}</div></div><figcaption data-kind="Listing"><span class="cl">Listing 2</span> – Structure renvoyée par la fonction verify.</figcaption></figure>
+<figure class="tab" id="t7"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th><code>status</code></th>
+<th><code>hashMatches</code></th>
+<th><code>valid</code></th>
+<th>Affichage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Diplôme authentique</td>
+<td>Valid</td>
+<td>true</td>
+<td><strong>true</strong></td>
+<td><span class="ok">Valide</span></td>
+</tr>
+<tr>
+<td>PDF modifié (id du QR)</td>
+<td>Valid</td>
+<td>false</td>
+<td>false</td>
+<td><span class="ko">Document modifié</span></td>
+</tr>
+<tr>
+<td>PDF inconnu</td>
+<td>None</td>
+<td>false</td>
+<td>false</td>
+<td><span class="ko">Invalide</span></td>
+</tr>
+<tr>
+<td>Diplôme révoqué</td>
+<td>Revoked</td>
+<td>true</td>
+<td>false</td>
+<td><span class="wa">Révoqué</span>, motif et date</td>
+</tr>
+<tr>
+<td>Émis après vol de la clé</td>
+<td>Valid</td>
+<td>true</td>
+<td>false</td>
+<td><span class="wa">Émetteur compromis</span></td>
+</tr>
+</tbody>
+</table><figcaption data-kind="Table"><span class="cl">Table 7</span> – Résultats de vérification selon la situation.</figcaption></figure>
+
+<h2 id="s6-4"><span class="hn">6.4</span>Événements</h2>
+<figure class="listing" id="l3"><div class="code"><div class="ln"><span class="no">1</span><span class="kw">event</span> DiplomaIssued(<span class="kw">uint256</span> <span class="kw">indexed</span> diplomaId, <span class="kw">address</span> <span class="kw">indexed</span> student,</div><div class="ln"><span class="no">2</span>                    <span class="kw">address</span> <span class="kw">indexed</span> issuer, <span class="kw">bytes32</span> diplomaHash,</div><div class="ln"><span class="no">3</span>                    <span class="kw">string</span> metadataURI, <span class="kw">uint64</span> issuedAt);</div><div class="ln"><span class="no">4</span><span class="kw">event</span> DiplomaRevoked(<span class="kw">uint256</span> <span class="kw">indexed</span> diplomaId, <span class="kw">address</span> <span class="kw">indexed</span> revokedBy,</div><div class="ln"><span class="no">5</span>                     RevocationReason reason, <span class="kw">uint64</span> revokedAt);</div><div class="ln"><span class="no">6</span><span class="kw">event</span> IssuerCompromised(<span class="kw">address</span> <span class="kw">indexed</span> issuer, <span class="kw">uint64</span> since);</div></div><figcaption data-kind="Listing"><span class="cl">Listing 3</span> – Événements émis par le contrat.</figcaption></figure>
+<p>Les trois paramètres <code>indexed</code> de <code>DiplomaIssued</code> permettent de filtrer efficacement par
+diplôme, par étudiant ou par institution ; l'espace institution utilise par exemple
+<code>filters.DiplomaIssued(null, null, monAdresse)</code>. Les événements de rôles (<code>RoleGranted</code>,
+<code>RoleRevoked</code>) sont émis par OpenZeppelin et servent à lister les institutions dans l'interface
+d'administration.</p>
+<h2 id="s6-5"><span class="hn">6.5</span>Erreurs personnalisées</h2>
+<p>Le contrat utilise des <strong>erreurs personnalisées</strong> (<code>HashAlreadyRegistered(bytes32, uint256)</code>,
+<code>NotDiplomaIssuer(uint256, address)</code>, etc.) plutôt que des chaînes <code>require(..., "message")</code>.
+Elles coûtent moins de gas, au déploiement comme à l'exécution, et portent des paramètres que
+la dApp traduit en messages en français.</p>
+<h1 id="s7"><span class="hn">7</span>La dApp</h1>
+<p>La dApp est une application React monopage à cinq onglets. Le routage par fragment (<code>#/…</code>)
+permet aux liens des QR codes de fonctionner même sur un hébergement statique.</p>
+<h2 id="s7-1"><span class="hn">7.1</span>Connexion</h2>
+<ul>
+<li><strong>MetaMask</strong> via <code>BrowserProvider</code> : la dApp demande automatiquement le changement, ou
+  l'ajout, du bon réseau.</li>
+<li><strong>Mode démo</strong> (réseau local) : sélection d'un des comptes déverrouillés du nœud Hardhat, ce
+  qui rend la démonstration reproductible sans configurer de wallet.</li>
+<li>Toutes les <strong>lectures</strong> passent par un <code>JsonRpcProvider</code> indépendant du wallet : la page de
+  vérification fonctionne sans aucune extension installée.</li>
+</ul>
+<h2 id="s7-2"><span class="hn">7.2</span>Espace institution (F6)</h2>
+<ol>
+<li>Saisie de l'adresse de l'étudiant, du nom, de l'intitulé, de l'année et de la mention.</li>
+<li>Choix du PDF et calcul immédiat du <strong>SHA-256 dans le navigateur</strong>, affiché à l'écran.</li>
+<li>Vérification préalable que l'empreinte n'est pas déjà enregistrée, pour éviter une
+   transaction vouée à l'échec.</li>
+<li>Envoi du PDF et des métadonnées au serveur off-chain, qui recalcule l'empreinte.</li>
+<li>Signature de <code>issueDiploma</code>, puis affichage de l'identifiant, du bloc et du gas consommé.</li>
+<li>Tableau des diplômes émis, avec révocation (choix du motif et confirmation).</li>
+</ol>
+<p>L'onglet n'est utilisable que si le compte connecté possède <code>ISSUER_ROLE</code>, vérifié on-chain.</p>
+<figure class="shot" id="f2"><img src="img/5-espace-institution.jpg"/><figcaption><span class="cl">Figure 2</span> – Espace institution : formulaire d'émission et diplômes émis.</figcaption></figure>
+<h2 id="s7-3"><span class="hn">7.3</span>Espace étudiant (F7)</h2>
+<p>L'espace étudiant liste les diplômes de l'adresse connectée : intitulé, nom, année et mention
+(lus off-chain), statut (lu on-chain), lien de téléchargement du PDF, et <strong>QR code</strong> encodant
+l'URL <code>…/#/verify?id=&lt;id&gt;&amp;hash=&lt;empreinte&gt;</code>, avec un bouton de copie du lien.</p>
+<figure class="shot" id="f3"><img src="img/4-espace-etudiant-qr.jpg"/><figcaption><span class="cl">Figure 3</span> – Espace étudiant : diplôme et QR code de vérification.</figcaption></figure>
+<h2 id="s7-4"><span class="hn">7.4</span>Vérification publique (F8)</h2>
+<ul>
+<li>Zone de dépôt du PDF : le fichier est haché <strong>localement</strong> et n'est jamais envoyé sur le
+  réseau.</li>
+<li>Arrivée par QR code : la vérification est lancée automatiquement à l'ouverture.</li>
+<li>Résultat <span class="ok">valide</span>, <span class="ko">invalide</span> ou
+  <span class="wa">révoqué</span>, avec l'émetteur, la date d'émission et l'identité du
+  diplômé lorsque les métadonnées off-chain sont disponibles.</li>
+<li>Aucun compte, aucun wallet, <strong>aucun frais</strong> : uniquement des appels <code>view</code>.</li>
+</ul>
+<div class="shots3">
+<figure class="shot" id="f4"><img src="img/1-verification-valide.jpg"/><figcaption><span class="cl">Figure 4</span> – Diplôme authentique : valide.</figcaption></figure>
+<figure class="shot" id="f5"><img src="img/3-verification-invalide.jpg"/><figcaption><span class="cl">Figure 5</span> – Mention modifiée : invalide.</figcaption></figure>
+<figure class="shot" id="f6"><img src="img/2-verification-revoque.jpg"/><figcaption><span class="cl">Figure 6</span> – Diplôme révoqué : motif et date.</figcaption></figure>
+</div>
+<h2 id="s7-5"><span class="hn">7.5</span>Historique (F9) et administration</h2>
+<p>L'historique reconstitue chronologiquement toutes les opérations à partir des événements
+<code>DiplomaIssued</code>, <code>DiplomaRevoked</code> et <code>IssuerCompromised</code> (bloc, type, diplôme, auteur, date,
+détail, transaction), avec un filtre par type. La blockchain sert ici de <strong>journal d'audit</strong>.</p>
+<p>L'onglet d'administration liste les institutions actives et permet leur ajout ou leur retrait,
+la déclaration d'une clé compromise (adresse et date estimée) et la mise en pause.</p>
+<figure class="shot" id="f7"><img src="img/6-historique.jpg"/><figcaption><span class="cl">Figure 7</span> – Historique reconstitué à partir des événements on-chain.</figcaption></figure>
+<h1 id="s8"><span class="hn">8</span>Le serveur de stockage off-chain</h1>
+<p>Un serveur Express minimal (<code>server/index.js</code>) conserve les documents et les métadonnées.</p>
+<figure class="tab" id="t8"><table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST /diplomas</code></td>
+<td>Reçoit le PDF (≤ 10 Mo) et les métadonnées, <strong>recalcule le SHA-256</strong> et refuse si l'empreinte annoncée diffère, puis renvoie <code>metadataURI</code></td>
+</tr>
+<tr>
+<td><code>GET /diplomas/:hash</code></td>
+<td>Métadonnées JSON</td>
+</tr>
+<tr>
+<td><code>GET /diplomas/:hash/pdf</code></td>
+<td>PDF original</td>
+</tr>
+<tr>
+<td><code>DELETE /diplomas/:hash</code></td>
+<td>Effacement (droit à l'oubli)</td>
+</tr>
+</tbody>
+</table><figcaption data-kind="Table"><span class="cl">Table 8</span> – Routes du serveur off-chain.</figcaption></figure>
+
+<p>Le fichier est indexé par son empreinte (<strong>adressage par contenu</strong>, comme IPFS) : une
+migration vers IPFS ne changerait que l'URI.</p>
+<h1 id="s9"><span class="hn">9</span>Tests et couverture</h1>
+<h2 id="s9-1"><span class="hn">9.1</span>Stratégie</h2>
+<p>Les tests (<code>test/DiplomaRegistry.test.js</code>, Mocha, Chai et Hardhat Chai Matchers) utilisent des
+<em>fixtures</em> (<code>loadFixture</code>) pour repartir d'un état propre à chaque test. Ils couvrent les cas
+nominaux <strong>et surtout les cas d'erreur</strong> : chaque <code>revert</code> du contrat est déclenché au moins
+une fois, avec vérification de l'erreur personnalisée et de ses arguments.</p>
+<figure class="tab" id="t9"><table>
+<thead>
+<tr>
+<th>Groupe</th>
+<th>Tests</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Déploiement (2)</td>
+<td>Rôle admin attribué ; refus de l'admin zéro</td>
+</tr>
+<tr>
+<td>Émetteurs (4)</td>
+<td>Ajout et retrait ; adresse zéro ; non-admin refusé ; pas d'auto-promotion via <code>grantRole</code></td>
+</tr>
+<tr>
+<td>Émission (8)</td>
+<td>Émission et événement ; ids croissants ; non autorisé ; admin seul refusé ; étudiant zéro ; hash vide ; doublon ; émetteur retiré</td>
+</tr>
+<tr>
+<td>Lot (6)</td>
+<td>Émission ; lot vide ; tableaux incohérents ; dépassement de taille ; <strong>atomicité</strong> ; non-émetteur</td>
+</tr>
+<tr>
+<td>Révocation (9)</td>
+<td>Par l'émetteur ; par l'admin ; autre institution ; inconnu ; émetteur retiré ; motif vide ou invalide ; id inexistant ; double révocation</td>
+</tr>
+<tr>
+<td>Vérification (8)</td>
+<td>Authentique ; PDF modifié ; id inexistant ; <code>verifyByHash</code> ; PDF inconnu ; sans wallet ; retrait simple ; <code>getDiploma</code></td>
+</tr>
+<tr>
+<td>Clé compromise (4)</td>
+<td>Diplômes postérieurs invalidés, antérieurs conservés ; rotation ; paramètres ; réservé à l'admin</td>
+</tr>
+<tr>
+<td>Pause (2)</td>
+<td>Bloque les écritures, pas la vérification ; réservé à l'admin</td>
+</tr>
+<tr>
+<td>RGPD (1)</td>
+<td>La structure on-chain ne contient que des champs techniques</td>
+</tr>
+</tbody>
+</table><figcaption data-kind="Table"><span class="cl">Table 9</span> – Les 44 tests unitaires, regroupés par fonctionnalité.</figcaption></figure>
+
+<h2 id="s9-2"><span class="hn">9.2</span>Résultats</h2>
+<figure class="listing" id="l4"><div class="code"><div class="ln"><span class="no">1</span>  44 passing</div><div class="ln"><span class="no">2</span>&#8203;</div><div class="ln"><span class="no">3</span>File                  |  % Stmts | % Branch |  % Funcs |  % Lines |</div><div class="ln"><span class="no">4</span>DiplomaRegistry.sol   |      100 |      100 |      100 |      100 |</div></div><figcaption data-kind="Listing"><span class="cl">Listing 4</span> – Sortie de npm run coverage.</figcaption></figure>
+<p>La couverture dépasse largement l'exigence de 80 % : <strong>100 % des instructions, branches,
+fonctions et lignes</strong>.</p>
+<h2 id="s9-3"><span class="hn">9.3</span>Tests de bout en bout</h2>
+<p>Le scénario complet a été exécuté dans la dApp sur le nœud local : émission du diplôme
+d'Alice, vérification du PDF authentique (<span class="ok">valide</span>), vérification d'une
+copie dont seule la mention a été modifiée (<span class="ko">invalide</span>), affichage dans
+l'espace étudiant avec QR code, ouverture du lien du QR, révocation pour fraude, nouvelle
+vérification (<span class="wa">révoqué</span>, avec motif et date), historique, puis pause et
+reprise par l'administrateur.</p>
+<h1 id="s10"><span class="hn">10</span>Analyse de sécurité</h1>
+<h2 id="s10-1"><span class="hn">10.1</span>Confidentialité et RGPD</h2>
+<p><strong>On-chain</strong> : uniquement des empreintes, des adresses (pseudonymes), des dates et des statuts.
+Aucun nom, aucune note, aucune mention. <strong>Off-chain</strong> : le PDF et les métadonnées personnelles,
+sur le serveur de l'institution.</p>
+<p>Le RGPD (article 17) accorde un <strong>droit à l'effacement</strong>, alors qu'une blockchain est immuable
+par construction. Notre architecture résout cette tension :</p>
+<ul>
+<li>les données personnelles n'étant <strong>jamais</strong> écrites on-chain, il n'y a rien à effacer sur
+  la blockchain ;</li>
+<li>l'effacement s'exerce <strong>off-chain</strong> (route <code>DELETE</code>) : une fois le PDF et le JSON supprimés,
+  l'empreinte on-chain devient une valeur de 32 octets <strong>sans lien</strong> avec une personne, qui ne
+  peut pas être inversée ;</li>
+<li>le diplômé conserve son PDF : s'il le présente, la vérification fonctionne toujours, car elle
+  ne nécessite que le hash on-chain.</li>
+</ul>
+<div class="box attention">
+<div class="bh">Point d'attention</div>
+<p>Une empreinte reste une <strong>donnée pseudonymisée</strong> tant que l'institution détient le document
+original, et une adresse réutilisée ailleurs (DeFi, NFT) peut être reliée à une identité.
+Nous recommandons une adresse dédiée aux diplômes.</p>
+</div>
+<h2 id="s10-2"><span class="hn">10.2</span>Intégrité : l'apport du SHA-256</h2>
+<p>SHA-256 produit une empreinte de 256 bits et offre les propriétés suivantes :</p>
+<ol>
+<li><strong>Résistance à la pré-image</strong> : à partir d'une empreinte, il est impossible en pratique de
+   retrouver le document (≈ 2<sup>256</sup> essais).</li>
+<li><strong>Résistance à la seconde pré-image</strong> : étant donné le PDF authentique, il est impossible
+   de fabriquer un <strong>autre</strong> PDF de même empreinte, par exemple avec une mention modifiée.</li>
+<li><strong>Résistance aux collisions</strong> : trouver deux documents de même empreinte demande
+   ≈ 2<sup>128</sup> essais.</li>
+<li><strong>Effet avalanche</strong> : modifier un seul bit change environ la moitié de l'empreinte.</li>
+</ol>
+<p>Dans le projet, <code>diplome_alice.pdf</code> et <code>diplome_alice_FALSIFIE.pdf</code> ne diffèrent que par la
+mention (« Bien » devient « Très bien »), et pourtant :</p>
+<figure class="listing" id="l5"><div class="code"><div class="ln"><span class="no">1</span>diplome_alice.pdf           1ff8a4745b25ef771beb78b2c16c2f089e65ee4897b4317354b550aae42a2ccf</div><div class="ln"><span class="no">2</span>diplome_alice_FALSIFIE.pdf  73a28fdeb8a63c17b78c4bd77756947ebb40b0cef6270c249c258d4ffa105199</div></div><figcaption data-kind="Listing"><span class="cl">Listing 5</span> – Empreintes du diplôme authentique et de sa copie falsifiée.</figcaption></figure>
+<p>Le faussaire ne peut pas non plus enregistrer son faux : l'écriture est réservée aux adresses
+<code>ISSUER_ROLE</code>, et l'adresse de l'émetteur stockée est <code>msg.sender</code>, garantie par la signature
+ECDSA de la transaction. <strong>Limite</strong> : l'empreinte porte sur les octets du fichier ; un PDF
+ré-enregistré aura une autre empreinte, le diplômé doit donc partager le fichier original.</p>
+<h2 id="s10-3"><span class="hn">10.3</span>Contrôle d'accès</h2>
+<p>Nous utilisons <code>AccessControl</code> d'OpenZeppelin plutôt que <code>Ownable</code>, car le système comporte
+<strong>plusieurs rôles</strong> et <strong>plusieurs institutions</strong>.</p>
+<figure class="tab" id="t10"><table>
+<thead>
+<tr>
+<th>Fonction</th>
+<th>Contrôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>addIssuer</code>, <code>removeIssuer</code>, <code>reportCompromisedIssuer</code>, <code>pause</code>, <code>unpause</code></td>
+<td><code>onlyRole(DEFAULT_ADMIN_ROLE)</code></td>
+</tr>
+<tr>
+<td><code>issueDiploma</code>, <code>issueDiplomaBatch</code></td>
+<td><code>onlyRole(ISSUER_ROLE)</code> + <code>whenNotPaused</code></td>
+</tr>
+<tr>
+<td><code>revokeDiploma</code></td>
+<td>Émetteur <strong>du diplôme</strong> encore autorisé, ou admin</td>
+</tr>
+<tr>
+<td><code>grantRole</code>, <code>revokeRole</code> (hérités)</td>
+<td>Admin du rôle (<code>DEFAULT_ADMIN_ROLE</code>)</td>
+</tr>
+<tr>
+<td>Lectures</td>
+<td>Publiques</td>
+</tr>
+</tbody>
+</table><figcaption data-kind="Table"><span class="cl">Table 10</span> – Contrôle d'accès par fonction.</figcaption></figure>
+
+<ul>
+<li><strong>Séparation des privilèges</strong> : l'administrateur ne possède pas <code>ISSUER_ROLE</code> par défaut et
+  ne peut donc pas émettre (testé). S'attribuer le rôle laisse une trace publique
+  (<code>RoleGranted</code>).</li>
+<li><strong>Cloisonnement entre institutions</strong> : une école ne peut pas révoquer le diplôme d'une autre
+  (<code>NotDiplomaIssuer</code>, testé).</li>
+<li>Un émetteur <strong>retiré</strong> ne peut plus ni émettre ni révoquer (testé).</li>
+</ul>
+<h2 id="s10-4"><span class="hn">10.4</span>Patterns de sécurité</h2>
+<p><strong>Checks-Effects-Interactions.</strong> Toutes les fonctions d'écriture suivent ce schéma : d'abord
+les vérifications, ensuite les modifications d'état, enfin l'émission de l'événement. Le
+contrat ne réalise <strong>aucune interaction externe</strong> : aucun appel à un autre contrat, aucun
+transfert d'ether, aucune fonction <code>payable</code>, ni <code>receive</code> ni <code>fallback</code>.</p>
+<p><strong>Réentrance.</strong> Elle exige qu'un contrat appelé reprenne la main pendant l'exécution, via un
+appel externe. Comme il n'y en a aucun, la réentrance est <strong>structurellement impossible</strong> ;
+ajouter <code>ReentrancyGuard</code> coûterait du gas sans bénéfice. Si une évolution introduisait un
+appel externe (paiement de frais), il faudrait ajouter <code>nonReentrant</code>.</p>
+<figure class="tab" id="t11"><table>
+<thead>
+<tr>
+<th>Entrée</th>
+<th>Validation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Adresses (étudiant, émetteur, admin)</td>
+<td>≠ adresse zéro (<code>ZeroAddress</code>)</td>
+</tr>
+<tr>
+<td>Empreinte</td>
+<td>≠ <code>bytes32(0)</code> (<code>EmptyHash</code>) ; unique (<code>HashAlreadyRegistered</code>)</td>
+</tr>
+<tr>
+<td>Lot</td>
+<td>Non vide, ≤ 50, tableaux de même longueur (<code>InvalidBatch</code>)</td>
+</tr>
+<tr>
+<td>Motif de révocation</td>
+<td>≠ <code>None</code> (<code>InvalidReason</code>) ; hors énumération : revert de Solidity</td>
+</tr>
+<tr>
+<td>Date de compromission</td>
+<td>Non nulle et non future (<code>InvalidTimestamp</code>)</td>
+</tr>
+<tr>
+<td>Identifiant de diplôme</td>
+<td>Doit exister (<code>DiplomaNotFound</code>) ; non déjà révoqué (<code>AlreadyRevoked</code>)</td>
+</tr>
+</tbody>
+</table><figcaption data-kind="Table"><span class="cl">Table 11</span> – Validation des entrées.</figcaption></figure>
+
+<p>Autres points examinés :</p>
+<ul>
+<li><strong>Débordements</strong> : Solidity ≥ 0.8 les vérifie ; le seul bloc <code>unchecked</code> est l'incrément
+  de boucle, borné par <code>MAX_BATCH_SIZE</code>.</li>
+<li><strong>Déni de service par gas</strong> : la boucle de lot est bornée à 50 ; aucune écriture ne parcourt
+  un tableau non borné.</li>
+<li><strong>Front-running</strong> : copier une empreinte vue dans le mempool est inutile sans <code>ISSUER_ROLE</code>.</li>
+<li><strong>Horodatage</strong> : <code>block.timestamp</code> peut varier de quelques secondes, sans conséquence ici.</li>
+<li><strong>Côté dApp</strong> : le serveur recalcule l'empreinte au lieu de faire confiance au client, et
+  les actions irréversibles demandent une confirmation.</li>
+</ul>
+<div class="box retenir">
+<div class="bh">À retenir</div>
+<p>Aucune vulnérabilité critique : chaque fonction d'écriture est protégée et chaque protection
+est couverte par un test d'appel non autorisé ; la réentrance est impossible faute d'appel
+externe.</p>
+</div>
+<h2 id="s10-5"><span class="hn">10.5</span>Clé d'une institution volée : procédure de rotation</h2>
+<ol>
+<li><strong>Détection</strong> : l'école constate des émissions qu'elle n'a pas faites (surveillance de
+   l'historique filtré par son adresse) ou la perte de la clé.</li>
+<li><strong>Confinement</strong> : l'administrateur appelle <code>reportCompromisedIssuer(ancienneClé, date)</code>,
+   qui, en une seule transaction, retire <code>ISSUER_ROLE</code>, enregistre la date de compromission
+   et émet <code>IssuerCompromised</code>. En cas d'attaque massive, <code>pause()</code> peut être appelée d'abord.</li>
+<li><strong>Invalidation ciblée</strong> : les diplômes émis par l'ancienne clé <strong>à partir de</strong> cette date
+   deviennent invalides sans être révoqués un par un ; les diplômes antérieurs restent valides.</li>
+<li><strong>Rotation</strong> : l'école génère une nouvelle clé (portefeuille matériel ou multisig) et
+   l'admin l'autorise via <code>addIssuer(nouvelleClé)</code>.</li>
+<li><strong>Remédiation</strong> : les diplômes légitimes émis pendant la fenêtre suspecte sont réémis avec
+   la nouvelle clé.</li>
+</ol>
+<p>Un simple <code>removeIssuer</code> (fin de partenariat) <strong>conserve</strong> au contraire la validité de tous les
+diplômes passés, ce qui est le comportement voulu dans ce cas (testé) : d'où une fonction
+distincte pour la compromission.</p>
+<div class="box attention">
+<div class="bh">Point d'attention</div>
+<p>Le vol de la clé administrateur est le scénario le plus grave, car l'attaquant peut
+s'attribuer <code>ISSUER_ROLE</code>. En production, l'admin doit être un multisig (Safe 2 sur 3) avec
+<code>AccessControlDefaultAdminRules</code> pour un transfert en deux étapes.</p>
+</div>
+<h2 id="s10-6"><span class="hn">10.6</span>Révocation : sémantique et impact</h2>
+<figure class="tab" id="t12"><table>
+<thead>
+<tr>
+<th>Motif</th>
+<th>Sens</th>
+<th>Impact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Erreur</strong></td>
+<td>Erreur de saisie (nom, mention)</td>
+<td>Diplôme invalidé puis <strong>réémis</strong> corrigé ; la dApp affiche le motif pour éviter toute stigmatisation</td>
+</tr>
+<tr>
+<td><strong>Fraude</strong></td>
+<td>Diplôme obtenu frauduleusement</td>
+<td>Invalidation définitive</td>
+</tr>
+<tr>
+<td><strong>Plagiat</strong></td>
+<td>Plagiat avéré (mémoire, PFE)</td>
+<td>Invalidation définitive</td>
+</tr>
+<tr>
+<td><strong>Autre</strong></td>
+<td>Décision administrative ou juridique</td>
+<td>Invalidation définitive</td>
+</tr>
+</tbody>
+</table><figcaption data-kind="Table"><span class="cl">Table 12</span> – Motifs de révocation et impact.</figcaption></figure>
+
+<p>La révocation est <strong>définitive</strong> : il n'existe pas de « dé-révocation », afin qu'un voleur de
+clé ne puisse pas réhabiliter un diplôme révoqué. Elle ne <strong>supprime pas</strong> l'enregistrement :
+dates et motif restent consultables pour l'audit. Enfin, un vérificateur ayant consulté le
+diplôme avant la révocation n'est pas prévenu : la vérification doit se faire au moment de la
+décision.</p>
+<h1 id="s11"><span class="hn">11</span>Optimisation du gas</h1>
+<p>Mesures réalisées avec Hardhat Gas Reporter, optimiseur activé (200 runs) :</p>
+<figure class="tab" id="t13"><table>
+<thead>
+<tr>
+<th>Opération</th>
+<th>Gas moyen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Déploiement du contrat</td>
+<td>1 410 397</td>
+</tr>
+<tr>
+<td><code>addIssuer</code></td>
+<td>48 899</td>
+</tr>
+<tr>
+<td><code>issueDiploma</code></td>
+<td>162 791</td>
+</tr>
+<tr>
+<td><code>issueDiplomaBatch</code> (2 diplômes)</td>
+<td>311 935 (≈ 156 000 par diplôme)</td>
+</tr>
+<tr>
+<td><code>revokeDiploma</code></td>
+<td>40 742</td>
+</tr>
+<tr>
+<td><code>reportCompromisedIssuer</code></td>
+<td>50 935</td>
+</tr>
+<tr>
+<td><code>verify</code>, <code>verifyByHash</code></td>
+<td>0 (appel <code>view</code>, gratuit)</td>
+</tr>
+</tbody>
+</table><figcaption data-kind="Table"><span class="cl">Table 13</span> – Consommation de gas mesurée.</figcaption></figure>
+
+<p>Optimisations appliquées :</p>
+<ol>
+<li><strong>Empaquetage de la structure</strong> en 3 slots au lieu de 7 : environ 40 000 gas économisés à
+   chaque émission (une écriture dans un slot vierge coûte 20 000 gas).</li>
+<li><strong><code>metadataURI</code> uniquement dans l'événement</strong> : stockée, une chaîne de 60 caractères
+   coûterait 2 à 3 slots ; dans un log, elle coûte 8 gas par octet.</li>
+<li><strong>Erreurs personnalisées</strong> au lieu de chaînes <code>require</code>.</li>
+<li><strong><code>calldata</code></strong> pour les paramètres tableaux et chaînes, sans copie en mémoire.</li>
+<li><strong>Pointeur <code>storage</code></strong> dans <code>revokeDiploma</code>, pour une seule lecture de la structure.</li>
+<li><strong>Incrément <code>unchecked</code></strong> dans la boucle de lot et types <strong><code>uint64</code></strong> pour les dates.</li>
+<li><strong>Émission par lot</strong> : le coût fixe de 21 000 gas par transaction est partagé.</li>
+</ol>
+<h1 id="s12"><span class="hn">12</span>Déploiement et cycle de vie du contrat</h1>
+<ul>
+<li><strong>Local</strong> : <code>npm run node</code> puis <code>npm run deploy:local</code>. Le script déploie le contrat,
+  autorise le compte n° 1 comme institution et <strong>exporte l'adresse et l'ABI</strong> dans
+  <code>frontend/src/contracts/DiplomaRegistry.json</code> : la dApp est configurée automatiquement.</li>
+<li><strong>Sepolia</strong> : variables <code>SEPOLIA_RPC_URL</code>, <code>PRIVATE_KEY</code> et <code>INITIAL_ISSUER</code> dans <code>.env</code>
+  (jamais commité), puis <code>npm run deploy:sepolia</code> ; le code peut être vérifié sur Etherscan.</li>
+<li><strong>Évolution</strong> : le contrat n'est volontairement pas <em>upgradable</em>, car la confiance des
+  vérificateurs repose sur l'immuabilité des règles. Une nouvelle version serait un nouveau
+  contrat ; l'ancien, mis en pause, reste consultable en lecture.</li>
+</ul>
+<figure class="listing" id="l6"><div class="code"><div class="ln"><span class="no">1</span><span class="kw">npm</span> <span class="kw">install</span> &amp;&amp; <span class="kw">npm</span> <span class="kw">install</span> --prefix frontend</div><div class="ln"><span class="no">2</span><span class="kw">npm</span> <span class="kw">test</span>                 <span class="cm"># tests unitaires</span></div><div class="ln"><span class="no">3</span><span class="kw">npm</span> <span class="kw">run</span> coverage         <span class="cm"># couverture</span></div><div class="ln"><span class="no">4</span><span class="kw">npm</span> <span class="kw">run</span> node             <span class="cm"># blockchain locale</span></div><div class="ln"><span class="no">5</span><span class="kw">npm</span> <span class="kw">run</span> deploy:local     <span class="cm"># déploiement local</span></div><div class="ln"><span class="no">6</span><span class="kw">npm</span> <span class="kw">run</span> server           <span class="cm"># stockage off-chain</span></div><div class="ln"><span class="no">7</span><span class="kw">npm</span> <span class="kw">run</span> frontend         <span class="cm"># dApp sur http://localhost:5173</span></div></div><figcaption data-kind="Listing"><span class="cl">Listing 6</span> – Commandes principales du projet.</figcaption></figure>
+<h1 id="s13"><span class="hn">13</span>Répartition du travail</h1>
+<figure class="tab" id="t14"><table>
+<thead>
+<tr>
+<th>Membre</th>
+<th>Responsabilités principales</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Naima LAHZIL (3IACN)</td>
+<td>Smart contract <code>DiplomaRegistry</code>, analyse de sécurité, coordination</td>
+</tr>
+<tr>
+<td>Imane GOUROU (GSCSN)</td>
+<td>Tests unitaires, couverture, mesures de gas</td>
+</tr>
+<tr>
+<td>Fatima ELOUZZANI (3IACN)</td>
+<td>dApp : espaces institution et administration, intégration ethers.js</td>
+</tr>
+<tr>
+<td>Sara HAMIDI (3IACN)</td>
+<td>dApp : vérification publique, espace étudiant, QR code ; serveur off-chain</td>
+</tr>
+<tr>
+<td>Ikram BOUKHABZA (3IACN)</td>
+<td>Scripts de déploiement, rapport, présentation et vidéo</td>
+</tr>
+</tbody>
+</table><figcaption data-kind="Table"><span class="cl">Table 14</span> – Répartition du travail entre les membres du groupe.</figcaption></figure>
+
+<p>Chaque membre a relu l'ensemble du code afin de pouvoir répondre sur toutes les parties lors de
+la soutenance.</p>
+<h1 id="s14"><span class="hn">14</span>Limites et perspectives</h1>
+<figure class="tab" id="t15"><table>
+<thead>
+<tr>
+<th>Limite actuelle</th>
+<th>Perspective</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Serveur off-chain centralisé, routes d'écriture non authentifiées</td>
+<td>Signature EIP-712 vérifiée par le serveur ; stockage IPFS, éventuellement chiffré</td>
+</tr>
+<tr>
+<td>Vérification liée aux octets exacts du PDF</td>
+<td>Signature du contenu, <strong>Verifiable Credentials W3C</strong> avec divulgation sélective</td>
+</tr>
+<tr>
+<td>Identité des institutions attestée par le seul admin</td>
+<td>Annuaire décentralisé des institutions</td>
+</tr>
+<tr>
+<td>Clé administrateur unique</td>
+<td>Multisig et <code>AccessControlDefaultAdminRules</code></td>
+</tr>
+<tr>
+<td>Historique lent sur un grand volume</td>
+<td>Indexeur (The Graph)</td>
+</tr>
+<tr>
+<td>L'institution doit détenir de l'ether</td>
+<td>Meta-transactions (EIP-2771)</td>
+</tr>
+</tbody>
+</table><figcaption data-kind="Table"><span class="cl">Table 15</span> – Limites actuelles et perspectives d'évolution.</figcaption></figure>
+
+<h1 id="s15"><span class="hn">15</span>Conclusion</h1>
+<p>DiplomaChain répond au problème de la falsification des diplômes en combinant une blockchain,
+pour l'<strong>intégrité</strong>, l'<strong>horodatage</strong> et la <strong>vérifiabilité publique</strong>, et un stockage
+off-chain, pour la <strong>confidentialité</strong> et le respect du RGPD.</p>
+<p>Le smart contract, construit sur les composants audités d'OpenZeppelin, applique un contrôle
+d'accès strict, suit le schéma checks-effects-interactions, ne présente aucune surface de
+réentrance et est couvert à 100 % par 44 tests incluant tous les cas d'erreur. La procédure de
+clé compromise et la sémantique de révocation traitent les scénarios réalistes d'incident.</p>
+<p>Enfin, la dApp permet un parcours complet, de l'émission à la révocation, et la vérification ne
+nécessite ni compte, ni wallet, ni frais. Les perspectives les plus prometteuses sont le
+stockage IPFS et l'adoption des Verifiable Credentials, qui rendraient la vérification
+indépendante du format du fichier.</p>
+<h1 id="s16"><span class="hn">16</span>Références</h1>
+<ol class="refs">
+<li>S. Hraoui, <i>Projet de fin de module : plateforme d'émission et de vérification de diplômes sur la blockchain</i>, ENSA Fès, 2026.</li>
+<li>Solidity, <i>Solidity Documentation, v0.8.24</i>. https://docs.soliditylang.org</li>
+<li>OpenZeppelin, <i>Contracts 5.x : Access Control, Pausable</i>. https://docs.openzeppelin.com/contracts/5.x</li>
+<li>Nomic Foundation, <i>Hardhat Documentation</i>. https://hardhat.org/docs</li>
+<li>R. Moore, <i>ethers.js v6 Documentation</i>. https://docs.ethers.org/v6</li>
+<li>NIST, <i>FIPS 180-4 : Secure Hash Standard (SHS)</i>, 2015.</li>
+<li>Union européenne, <i>Règlement (UE) 2016/679 (RGPD)</i>, article 17 : droit à l'effacement.</li>
+<li>Ethereum Foundation, <i>EIP-712 : Typed structured data hashing and signing</i> ; <i>EIP-2771 : Secure protocol for native meta transactions</i>.</li>
+<li>W3C, <i>Verifiable Credentials Data Model v2.0</i>, 2025.</li>
+</ol></main>
+</body></html>
