@@ -4,8 +4,8 @@
 
 **Module :** Technologie Blockchain — 3ᵉ année, ENSA Fès
 **Encadrant :** Prof Said HRAOUI
-**Groupe :** Naima LAHZIL (3IACN), Imane GOUROU (GSCSN), Fatima ELOUZZANI (3IACN), Sara HAMIDI (3IACN), Ikram BOUKHABZA (3IACN)
-**Date :** décembre 2026
+**Groupe :** Naima LAHZIL (3IACN), Imane GOUROU (GSCSN), Fatima ELOUZZANI THAMI(3IACN), Sara HAMIDI (3IACN), Ikram BOUKHABZA (3IACN)
+**Date :** Décembre 2026
 
 ---
 
