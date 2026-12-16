@@ -1,4 +1,5 @@
 # DiplomaChain — Émission et vérification de diplômes sur blockchain
+# Réalisé par Naima LAHZIL -3IACN Sara HAMIDI -3IACN Fatima EL OUAZZANI THAMI -3IACN Ikram BOUKHABZA -3IACN Imane GOUROU -GSCSN
 
 Projet de fin de module « Technologie Blockchain » — ENSA Fès.
 
