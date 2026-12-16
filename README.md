@@ -90,6 +90,7 @@ privée de test du compte, affichée par `npm run node`).
 npm test          # 44 tests
 npm run coverage  # rapport dans coverage/index.html
 npm run gas       # coût en gas de chaque fonction
+npm run e2e       # test de bout en bout (nécessaire npm run node, deploy:local et server)
 ```
 
 Résultat : **100 %** de couverture (instructions, branches, fonctions, lignes).
