@@ -5,7 +5,7 @@ Projet de fin de module « Technologie Blockchain » — ENSA Fès.
 Plateforme permettant à une institution d'**ancrer l'empreinte SHA-256** d'un diplôme PDF sur
 Ethereum, à l'étudiant de **partager un QR code** de vérification, et à n'importe quel tiers de
 **vérifier l'authenticité** d'un diplôme en quelques secondes, **sans compte ni wallet**, et sans
-qu'aucune donnée personnelle ne soit écrite sur la blockchain.
+qu'aucune donnée nominative (nom, mention, PDF) ne soit écrite sur la blockchain.
 
 ## Architecture
 
@@ -13,7 +13,7 @@ qu'aucune donnée personnelle ne soit écrite sur la blockchain.
             SHA-256 (navigateur)                 issueDiploma(student, hash, uri)
  PDF  ─────────────────────────────▶  hash  ─────────────────────────────────────▶  DiplomaRegistry (Solidity)
   │                                                                                  hash · émetteur · date · statut
-  │ upload (PDF + nom, intitulé, année, mention)                                          ▲
+  │ envoi (PDF + nom, intitulé, année, mention)                                           ▲
   ▼                                                                                       │ lecture (view, gratuit)
  Serveur off-chain (Express) ◀────────── métadonnées ────────── dApp React + ethers.js ───┘
  storage/<hash>.pdf / .json                                      Institution · Étudiant · Vérificateur · Historique · Admin
@@ -68,19 +68,19 @@ Puis générer les PDF de démo : `npm run samples` (fichiers dans `samples/`).
 | #2 | Étudiant | `0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC` |
 
 Dans la dApp, choisir le compte dans la liste « Compte démo Hardhat… » en haut à droite
-(ou connecter MetaMask sur le réseau `http://127.0.0.1:8545`, chainId `31337`, en important la clé
-privée de test du compte affichée par `npm run node`).
+(ou connecter MetaMask au réseau `http://127.0.0.1:8545`, chainId `31337`, en important la clé
+privée de test du compte, affichée par `npm run node`).
 
 ### Scénario de démonstration (vidéo)
 
-1. **Institution** (compte #1) : saisir l'adresse de l'étudiant (#2), nom, intitulé, année, mention,
+1. **Institution** (compte #1) : saisir l'adresse de l'étudiant (#2), le nom, l'intitulé, l'année et la mention,
    choisir `samples/diplome_alice.pdf` → *Émettre sur la blockchain*.
 2. **Étudiant** (compte #2) : le diplôme apparaît avec son QR code et son lien de vérification.
 3. **Vérifier** (aucun compte) : déposer `diplome_alice.pdf` → ✅ **valide** ;
    déposer `diplome_alice_FALSIFIE.pdf` (mention modifiée) → ❌ **invalide**.
 4. **Institution** : révoquer le diplôme (motif « Fraude »).
 5. **Vérifier** : redéposer `diplome_alice.pdf` → ⚠️ **révoqué** (motif + date).
-6. **Historique** : tous les événements `DiplomaIssued` / `DiplomaRevoked`.
+6. **Historique** : consulter tous les événements `DiplomaIssued` / `DiplomaRevoked`.
 7. **Admin** (compte #0) : ajout/retrait d'institution, déclaration de clé compromise, pause d'urgence.
 
 ## Tests et couverture
@@ -91,20 +91,21 @@ npm run coverage  # rapport dans coverage/index.html
 npm run gas       # coût en gas de chaque fonction
 ```
 
-Résultat : **100 %** de couverture (statements, branches, functions, lines).
+Résultat : **100 %** de couverture (instructions, branches, fonctions, lignes).
 
 ## Déploiement sur Sepolia
 
 1. Copier `.env.example` en `.env` et remplir `SEPOLIA_RPC_URL`, `PRIVATE_KEY` (compte de **test**
    alimenté via un faucet Sepolia) et éventuellement `INITIAL_ISSUER`.
-2. `npm run deploy:sepolia`
-3. Dans `frontend/`, créer `.env` avec `VITE_RPC_URL=<url RPC Sepolia>` puis `npm run frontend`.
+2. Exécuter `npm run deploy:sepolia`.
+3. Dans `frontend/`, créer un fichier `.env` avec `VITE_RPC_URL=<url RPC Sepolia>`, puis lancer `npm run frontend`.
    Le mode démo est désactivé hors réseau local : utiliser MetaMask.
 
 ## Dépannage
 
-- **`HH502: Couldn't download compiler version list`** (Node ≥ 22 sous Windows) : forcer l'IPv4 :
-  `set NODE_OPTIONS=--dns-result-order=ipv4first` (PowerShell : `$env:NODE_OPTIONS="--dns-result-order=ipv4first"`).
+- **`HH502: Couldn't download compiler version list`** (Node ≥ 22 sous Windows) : forcer l'IPv4 avec
+  `set NODE_OPTIONS=--dns-result-order=ipv4first` (CMD) ou
+  `$env:NODE_OPTIONS="--dns-result-order=ipv4first"` (PowerShell).
 - **MetaMask « nonce too high »** après redémarrage du nœud : MetaMask → Paramètres → Avancé →
   *Effacer les données d'activité*.
 - Après chaque redémarrage de `npm run node`, relancer `npm run deploy:local`.
