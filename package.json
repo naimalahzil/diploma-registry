@@ -12,7 +12,8 @@
     "deploy:sepolia": "hardhat run scripts/deploy.js --network sepolia",
     "server": "node server/index.js",
     "frontend": "npm --prefix frontend run dev",
-    "samples": "node scripts/make-sample-pdfs.js"
+    "samples": "node scripts/make-sample-pdfs.js",
+    "e2e": "node scripts/e2e.js"
   },
   "keywords": [],
   "author": "",
